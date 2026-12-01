@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigie — le garde du corps de vos factures</title>
+  <meta name="description" content="Vigie repère les arnaques au faux RIB, les doublons et les montants anormaux dans les factures que vous recevez. Tout reste sur votre ordinateur.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="top">
+    <a href="#" class="brand" id="home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l5 6h-10z" fill="currentColor"/><rect x="15" y="11" width="10" height="4" rx="1" fill="currentColor"/><path d="M16 16h8l3 18H13z" fill="currentColor"/><path d="M27 12l9-4M27 14l9 1M13 12L4 8M13 14l-9 1" stroke="var(--beam)" stroke-width="2" stroke-linecap="round"/></svg>
+      <span><strong>Vigie</strong><em>le garde du corps de vos factures</em></span>
+    </a>
+    <p class="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9V6a5 5 0 0 1 10 0v3M4 9h12v9H4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Vos factures restent sur cet ordinateur. Rien n'est envoyé.</p>
+    <div class="top-actions" id="top-actions" hidden>
+      <label class="btn">Ajouter des factures<input type="file" id="pick" accept=".pdf,.xml,application/pdf,text/xml" multiple hidden></label>
+      <details class="menu">
+        <summary aria-label="Plus d'options">⋯</summary>
+        <div>
+          <button id="export">Exporter une sauvegarde</button>
+          <label>Restaurer une sauvegarde<input type="file" id="restore" accept=".json" hidden></label>
+          <button id="wipe" class="danger">Tout effacer</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="drop-overlay" id="drop-overlay" hidden><p>Lâchez vos factures : Vigie les examine sur place.</p></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
